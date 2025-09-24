@@ -1,0 +1,267 @@
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 7%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: opacity 0.5s ease, visibility 0.5s ease, background 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+.navbar.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Logo */
+.logo {
+  width: 140px;
+  cursor: pointer;
+}
+
+/* Menu */
+.navbar-menu {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 500;
+}
+.navbar-menu a {
+  text-decoration: none;
+  color: #49557e;
+  text-transform: capitalize;
+}
+.navbar-menu .active {
+  color: tomato;
+  font-weight: bold;
+}
+
+/* Right section */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+/* Sign in button (user not logged in) */
+.navbar-right > button {
+  background: transparent;
+  font-size: 16px;
+  color: #49557e;
+  border: 1px solid tomato;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.navbar-right > button:hover {
+  background: tomato;
+  color: white;
+}
+
+/* User dropdown button (logged in user) */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.user-dropdown button {
+  background: transparent;
+  border: 1px solid tomato;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #49557e;
+  transition: 0.3s;
+}
+
+.user-dropdown button:hover {
+  background: tomato;
+  color: white;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  min-width: 140px;
+  z-index: 2000;
+}
+
+.dropdown-menu p {
+  margin: 0;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.dropdown-menu p:hover {
+  background: #ffe5d0;
+}
+
+/* Search box */
+.navbar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-search input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 14px;
+  width: 200px;
+  transition: width 0.3s ease;
+}
+
+.navbar-search input:focus {
+  outline: none;
+  border-color: tomato;
+  width: 250px;
+}
+
+.navbar-search .search-icon {
+  width: 22px;
+  cursor: pointer;
+}
+
+/* Search suggestions dropdown */
+.search-suggestions {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 2000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.search-suggestions p {
+  margin: 0;
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 14px;
+}
+
+.search-suggestions p:hover {
+  background: #ffe5d0;
+}
+
+/* Cart icon & dot */
+.navbar-search-icon {
+  position: relative;
+  display: inline-block;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  background: tomato;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;
+  right: -2px;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #49557e;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.95);
+    width: 200px;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  }
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .navbar-right {
+    gap: 15px;
+  }
+
+  .navbar-search input {
+    width: 140px;
+    font-size: 12px;
+  }
+
+  .navbar-search input:focus {
+    width: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 110px;
+  }
+
+  .hamburger {
+    font-size: 24px;
+  }
+
+  .navbar-search input {
+    display: none;
+  }
+
+  .search-suggestions {
+    position: fixed;
+    top: 70px;
+    left: 10px;
+    right: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+  }
+
+  .dropdown-menu {
+    right: 10px;
+  }
+}

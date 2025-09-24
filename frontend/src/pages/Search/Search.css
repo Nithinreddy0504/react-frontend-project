@@ -1,0 +1,27 @@
+.search-results {
+  margin-top: 30px;
+  padding: 0 5vw;
+}
+
+.search-results h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.search-results h2 span {
+  color: tomato;
+}
+
+.search-results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+  row-gap: 40px;
+}
+
+.no-results {
+  font-size: 18px;
+  color: gray;
+  margin-top: 20px;
+}
